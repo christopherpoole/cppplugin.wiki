@@ -1,6 +1,3 @@
-Plugins in C++: Dynamically Linking Shared Objects
-==================================================
-
 Dynamically linking shared objects (``*.so`` or ``*.dll``) at run time, as opposed to compile time in C is easy with <dlfcn.h>, this has been discussed all over the web by others.
 The technique works in C++ too however, with a cavete; ISO C++ forbids casting between pointer-to-function and pointer-to-object, a limitation the user will invariably encounter when tring to load a object from the dynamically loaded library (the plugin).
 Whilst casting between pointer-to-function and pointer-to-object is not defined for ISO C++, it is defined for POSIX so user code will compile, albiet with a warning.
