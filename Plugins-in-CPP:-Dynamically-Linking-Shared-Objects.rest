@@ -75,7 +75,7 @@ Casting the ``dlsym`` Return Type
 ---------------------------------
 
 Whilst the author has not yet encoutered this, toidinamaiblog_ suggests that the previous method may result in warning such as ``dereferencing type-punned pointer will break strict-aliasing rules``.
-By casting the return type of dlsum, this waring can be avoid::
+By casting the return type of dlsym, this waring can be avoid::
 
     typedef hook_fn (*hook_dlsym_t)(void *, const char *);
     f = ((hook_dlsym_t)(dlsym))(h, "hook");
