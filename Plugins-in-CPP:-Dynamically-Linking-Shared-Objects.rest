@@ -1,7 +1,7 @@
 Dynamically linking shared objects (``*.so`` or ``*.dll``) at run time, as opposed to compile time in C is easy with <dlfcn.h>, this has been discussed all over the web by others.
-The technique works in C++ too however, with a cavete; ISO C++ forbids casting between pointer-to-function and pointer-to-object, a limitation the user will invariably encounter when tring to load a object from the dynamically loaded library (the plugin).
-Whilst casting between pointer-to-function and pointer-to-object is not defined for ISO C++, it is defined for POSIX so user code will compile, albiet with a warning.
-Here we will quickly cover three techniques for either suppressing the warning or avoiding it with function redeclarations or some appropirate function pointer castings (one of which is the POSIX.1-2003 Technical Corrigendum 1 suggested work-around).
+The technique works in C++ too however, with a caveat; ISO C++ forbids casting between pointer-to-function and pointer-to-object, a limitation the user will invariably encounter when trying to load a object from the dynamically loaded library (the plugin).
+Whilst casting between pointer-to-function and pointer-to-object is not defined for ISO C++, it is defined for POSIX so user code will compile, albeit with a warning.
+Here we will quickly cover three techniques for either suppressing the warning or avoiding it with function redeclarations or some appropriate function pointer castings (one of which is the POSIX.1-2003 Technical Corrigendum 1 suggested work-around).
 Further, we will create a template ``template<class T> class Plugin`` for loading objects of type ``T`` from a dynamically loaded library.
 
 Dynamic Linking
@@ -50,7 +50,7 @@ The code should compile without errors, (however we will get a point-to-function
     Called func in shared_object.
 
 This is a very basic example without any sort of error checking during the loading of the shared object or symbol searching.
-If the shared object or a symbol is not found, we will get a ``Segmentation fault``; we will incorperate some error checking later on.
+If the shared object or a symbol is not found, we will get a ``Segmentation fault``; we will incorporate some error checking later on.
 
 Warning Suppression by Redeclaring ``dlsym``
 --------------------------------------------
@@ -74,7 +74,7 @@ In an example on the `dlsym man page`_ (towards the bottom) we see that:
 Casting the ``dlsym`` Return Type
 ---------------------------------
 
-Whilst the author has not yet encoutered this, toidinamaiblog_ suggests that the previous method may result in warning such as ``dereferencing type-punned pointer will break strict-aliasing rules``.
+Whilst I hav not yet encountered this, toidinamaiblog_ suggests that the previous method may result in warning such as ``dereferencing type-punned pointer will break strict-aliasing rules``.
 By casting the return type of dlsym, this waring can be avoid::
 
     typedef hook_fn (*hook_dlsym_t)(void *, const char *);
